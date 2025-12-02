@@ -1,0 +1,39 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1812                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       IOobject;
+    location    "constant";
+    object      reactions;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+species
+(
+    O2
+    H2O
+    batteryGasLFP
+    CO2
+    N2
+);
+reactions
+{
+    batteryGasReaction
+    {
+        type     irreversibleArrheniusReaction;
+//        reaction "batteryGasLCO + 0.733O2 + 2.757N2 = 0.789CO2 + 0.662H2O + 2.757N2";  //LCO/NMC Golubkov et al. 2014
+        reaction "batteryGasLFP + 0.475O2 + 1.787N2 = 0.762CO2 + 0.536H2O + 1.787N2";  //LFP Golubkov et al. 2014
+        A        5.2e16;
+        beta     0;
+        Ta       14906;
+    }
+}
+
+// ************************************************************************* //
