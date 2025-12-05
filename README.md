@@ -1,3 +1,13 @@
+## Disclaimer
+
+These OpenFOAM simulation cases are provided "as is" for research and educational purposes only, based on referenced public data.
+
+The author(s) disclaim all warranties, express or implied, regarding accuracy, reliability, or fitness for any purpose. Use at your own risk—the author(s) are not liable for any damages, losses, or consequences arising from their use.
+
+Users bear full responsibility for compliance with laws, safety standards, and ethical guidelines. Validate results independently and consult experts before real-world application.
+
+By using these cases, you accept this disclaimer and assume all risks.
+
 # OpenFOAM 2-D Axisymmetric Lithium-Ion Battery Thermal Runaway Suite
 **Six Cylindircal 18650 thermal-runaway + venting + combustion cases**  
 (LCO · NMC · LFP · NCA at 100 %, NCA at 50 % and 25 % SOC)
