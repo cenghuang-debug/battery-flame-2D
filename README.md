@@ -81,7 +81,7 @@ Each case follows the standard OpenFOAM layout:
 | Resource | Location |
 |----------|----------|
 | GitHub (source) | https://github.com/cenghuang-debug/battery-flame-2D |
-| Zenodo (archival DOI) | *to be assigned upon paper acceptance* |
+| Zenodo (archival DOI) | https://doi.org/10.5281/zenodo.21902792 |
 
 ---
 

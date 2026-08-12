@@ -104,7 +104,7 @@ Revision materials (response letters, manuscripts) are in `revisions/` — gitig
 | Resource | Location |
 |----------|----------|
 | GitHub | https://github.com/cenghuang-debug/battery-flame-2D |
-| Zenodo (DOI) | to be assigned upon paper acceptance |
+| Zenodo (DOI) | https://doi.org/10.5281/zenodo.21902792 |
 
 ---
 
