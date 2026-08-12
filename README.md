@@ -25,39 +25,31 @@ All cases: OpenFOAM-v2406 | `reactingFoam` | 2-D axisymmetric wedge
 
 ```
 battery-flame-2D/
-├── chemistry_SOC_sweep/   # parametric study: cathode chemistry & state of charge (0 % CO₂)
-├── CO2_sweep/             # parametric study: CO₂ concentration (NCA 100 % SOC)
+├── battery_flames_2D_LCO/
+├── battery_flames_2D_NMC/
+├── battery_flames_2D_LFP/
+├── battery_flames_2D_NCA100/
+├── battery_flames_2D_NCA50/
+├── battery_flames_2D_NCA25/
 ├── README.md
-└── CLAUDE.md
+├── CLAUDE.md
+└── CITATION.cff
 ```
 
 ---
 
-### `chemistry_SOC_sweep/` — cathode chemistry & SOC cases
+### Simulation cases
 
 All cases run in ambient air (0 % CO₂).
 
 | Folder | Cathode chemistry | SOC | Reference |
 |--------|-------------------|-----|-----------|
-| [`battery_flames_2D_LCO`](chemistry_SOC_sweep/battery_flames_2D_LCO) | LCO + NMC | 100 % | Golubkov 2014, 2015 |
-| [`battery_flames_2D_NMC`](chemistry_SOC_sweep/battery_flames_2D_NMC) | NMC | 100 % | Golubkov 2014, 2015 |
-| [`battery_flames_2D_LFP`](chemistry_SOC_sweep/battery_flames_2D_LFP) | LFP | 100 % | Golubkov 2014, 2015 |
-| [`battery_flames_2D_NCA100`](chemistry_SOC_sweep/battery_flames_2D_NCA100) | NCA | 100 % | Golubkov 2015, Kim 2021 |
-| [`battery_flames_2D_NCA50`](chemistry_SOC_sweep/battery_flames_2D_NCA50) | NCA | 50 % | Golubkov 2015, Kim 2021 |
-| [`battery_flames_2D_NCA25`](chemistry_SOC_sweep/battery_flames_2D_NCA25) | NCA | 25 % | Golubkov 2015, Kim 2021 |
-
----
-
-### `CO2_sweep/` — CO₂ concentration cases (NCA 100 % SOC)
-
-Parametric study of ambient CO₂ concentration for NCA cells at 100 % SOC.
-
-| Folder | CO₂ vol. % | Y_CO₂ | Y_N₂ | Y_O₂ |
-|--------|-----------|-------|------|------|
-| [`battery_flames_2D_NCA100_CO2_000`](CO2_sweep/battery_flames_2D_NCA100_CO2_000) | 0 % | 0.000 | 0.770 | 0.230 |
-| [`battery_flames_2D_NCA100_CO2_015`](CO2_sweep/battery_flames_2D_NCA100_CO2_015) | 15 % | 0.212 | 0.604 | 0.184 |
-| [`battery_flames_2D_NCA100_CO2_030`](CO2_sweep/battery_flames_2D_NCA100_CO2_030) | 30 % | 0.395 | 0.464 | 0.141 |
-| [`battery_flames_2D_NCA100_CO2_045`](CO2_sweep/battery_flames_2D_NCA100_CO2_045) | 45 % | 0.555 | 0.341 | 0.104 |
+| [`battery_flames_2D_LCO`](battery_flames_2D_LCO) | LCO + NMC | 100 % | Golubkov 2014, 2015 |
+| [`battery_flames_2D_NMC`](battery_flames_2D_NMC) | NMC | 100 % | Golubkov 2014, 2015 |
+| [`battery_flames_2D_LFP`](battery_flames_2D_LFP) | LFP | 100 % | Golubkov 2014, 2015 |
+| [`battery_flames_2D_NCA100`](battery_flames_2D_NCA100) | NCA | 100 % | Golubkov 2015, Kim 2021 |
+| [`battery_flames_2D_NCA50`](battery_flames_2D_NCA50) | NCA | 50 % | Golubkov 2015, Kim 2021 |
+| [`battery_flames_2D_NCA25`](battery_flames_2D_NCA25) | NCA | 25 % | Golubkov 2015, Kim 2021 |
 
 ---
 
