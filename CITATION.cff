@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software/dataset, please cite it as below."
+title: "battery-flame-2D: OpenFOAM 2-D Axisymmetric Lithium-Ion Battery Thermal Runaway Suite"
+authors:
+  - family-names: Huang
+    given-names: Chen
+    email: chen.huang@ri.se
+  - family-names: Karlsson
+    given-names: Anna
+repository-code: "https://github.com/cenghuang-debug/battery-flame-2D"
+license: CC-BY-4.0
+version: 1.0.0
+date-released: "2026-08-12"
+keywords:
+  - OpenFOAM
+  - CFD
+  - reactingFoam
+  - lithium-ion battery
+  - thermal runaway
+  - jet fire
+  - 18650 cell
+abstract: >-
+  OpenFOAM case files for 2-D axisymmetric CFD simulations of 18650
+  lithium-ion battery thermal runaway, venting, and combustion,
+  varying cathode chemistry and state of charge. Accompanies the
+  manuscript "CFD Analysis of Lithium-Ion Battery Jet Fires in
+  CO2-Enriched Environments: Influence of Cathode Chemistry and
+  State of Charge" by Chen Huang and Anna Karlsson, under review at
+  Fire Technology.
