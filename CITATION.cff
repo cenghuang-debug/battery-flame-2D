@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software/dataset, please cite it as below."
-title: "battery-flame-2D: OpenFOAM 2-D Axisymmetric Lithium-Ion Battery Thermal Runaway Suite"
+title: "battery-flame-2D: Cantera and OpenFOAM Cases for CO2 Extinction of Lithium-Ion Battery Vent Gas Flames"
 authors:
   - family-names: Huang
     given-names: Chen
@@ -9,10 +9,12 @@ authors:
     given-names: Anna
 repository-code: "https://github.com/cenghuang-debug/battery-flame-2D"
 license: CC-BY-4.0
-version: 1.0.0
-date-released: "2026-08-12"
+version: 2.0.0
 keywords:
   - OpenFOAM
+  - Cantera
+  - extinction
+  - carbon dioxide
   - CFD
   - reactingFoam
   - lithium-ion battery
@@ -20,10 +22,9 @@ keywords:
   - jet fire
   - 18650 cell
 abstract: >-
-  OpenFOAM case files for 2-D axisymmetric CFD simulations of 18650
-  lithium-ion battery thermal runaway, venting, and combustion,
-  varying cathode chemistry and state of charge. Accompanies the
-  manuscript "CFD Analysis of Lithium-Ion Battery Jet Fires in
-  CO2-Enriched Environments: Influence of Cathode Chemistry and
-  State of Charge" by Chen Huang and Anna Karlsson, under review at
-  Fire Technology.
+  Cantera counterflow flame calculations and OpenFOAM 2-D axisymmetric
+  cases of a venting 18650 lithium-ion cell, with post-processing scripts
+  and result tables, for the extinction of battery vent gas flames by CO2.
+  Accompanies the manuscript "Extinction of Lithium-Ion Battery Vent Gas
+  Flames by CO2: Counterflow Limits and CFD Extinction-Index Mapping" by
+  Chen Huang and Anna Karlsson, submitted to Fire (MDPI).

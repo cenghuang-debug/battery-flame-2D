@@ -1,0 +1,20 @@
+[
+ {
+  "case_id": "CH4_CO2_a80_rad",
+  "fuel": "CH4:1",
+  "T_fuel": 300,
+  "T_ox": 300,
+  "agent": "CO2",
+  "a": 80,
+  "radiation": true
+ },
+ {
+  "case_id": "CH4_N2_a80_rad",
+  "fuel": "CH4:1",
+  "T_fuel": 300,
+  "T_ox": 300,
+  "agent": "N2",
+  "a": 80,
+  "radiation": true
+ }
+]

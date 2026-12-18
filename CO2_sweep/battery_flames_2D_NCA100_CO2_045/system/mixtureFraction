@@ -1,0 +1,88 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  v2406
+    \\  /    A nd           | Website:  www.openfoam.com
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+// Mixture fraction Z and mean scalar dissipation rate chi at every write time
+// (one-way extinction check).
+//
+//   s     = nu_O2 W_O2 / W_F        stoichiometric O2-to-fuel mass ratio
+//   beta  = Y_F - Y_O2 / s          coupling function of the single-step reaction
+//   Z     = (beta - beta_ox) / (beta_fuel - beta_ox),  beta_fuel = 1, beta_ox = -Y_O2,ox / s
+//   Z_st  = (Y_O2,ox / s) / (1 + Y_O2,ox / s)
+//   chi   = 2 (mu/rho + nut) |grad Z|^2
+//
+// The diffusivity is the one reactingFoam uses for species (YEqn.H:
+// laplacian(muEff, Yi), i.e. Sc = Sc_t = 1), so chi is consistent with the
+// solved Z. Y_O2,ox is read from the inlet_air patch, so the same file works
+// for every CO2 level. Written fields: Z, chi.
+// Use: #includeFunc mixtureFraction (controlDict), or afterwards
+//      reactingFoam -postProcess -func mixtureFraction
+
+mixtureFraction
+{
+    type            coded;
+    libs            (utilityFunctionObjects);
+    name            mixtureFraction;
+    writeControl    writeTime;
+
+    codeInclude
+    #{
+        #include "fvcGrad.H"
+    #};
+
+    codeWrite
+    #{
+        // NCA100 single-step reaction (constant/reactions, thermo.compressibleGas)
+        const scalar nuO2 = 0.641;      // mol O2 per mol fuel
+        const scalar WO2  = 31.9988;    // g/mol
+        const scalar WF   = 23.000;     // g/mol, batteryGasNCA100
+        const scalar s    = nuO2*WO2/WF;
+
+        const volScalarField& YF  = mesh().lookupObject<volScalarField>("batteryGasNCA100");
+        const volScalarField& YO2 = mesh().lookupObject<volScalarField>("O2");
+        const volScalarField& rho = mesh().lookupObject<volScalarField>("rho");
+        const volScalarField& mu  = mesh().lookupObject<volScalarField>("thermo:mu");
+        const volScalarField& nut = mesh().lookupObject<volScalarField>("nut");
+
+        // oxidizer O2 from the air inlet (patch may be empty on some processors)
+        scalar YO2ox = -1;
+        const label patchi = mesh().boundaryMesh().findPatchID("inlet_air");
+        if (patchi >= 0 && YO2.boundaryField()[patchi].size())
+        {
+            YO2ox = max(YO2.boundaryField()[patchi]);   // local; reduced below
+        }
+        reduce(YO2ox, maxOp<scalar>());
+        if (YO2ox <= 0)
+        {
+            FatalErrorInFunction << "no O2 value on patch inlet_air" << exit(FatalError);
+        }
+
+        const scalar betaOx = -YO2ox/s;
+        const scalar Zst = (YO2ox/s)/(1 + YO2ox/s);
+
+        volScalarField Z
+        (
+            IOobject("Z", mesh().time().timeName(), mesh(),
+                     IOobject::NO_READ, IOobject::NO_WRITE),
+            (YF - YO2/s - betaOx)/(1 - betaOx)
+        );
+        volScalarField chi
+        (
+            IOobject("chi", mesh().time().timeName(), mesh(),
+                     IOobject::NO_READ, IOobject::NO_WRITE),
+            2*(mu/rho + nut)*magSqr(fvc::grad(Z))
+        );
+        Z.write();
+        chi.write();
+
+        Info<< "mixtureFraction: s = " << s << ", Y_O2,ox = " << YO2ox
+            << ", Z_st = " << Zst
+            << ", Z range = [" << gMin(Z) << ", " << gMax(Z) << "]"
+            << ", max chi = " << gMax(chi) << " 1/s" << endl;
+    #};
+}
+
+// ************************************************************************* //

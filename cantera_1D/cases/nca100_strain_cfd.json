@@ -1,0 +1,45 @@
+[
+ {
+  "case_id": "NCA100_hot1169_CO2000_cfd_rad",
+  "search": "strain",
+  "fuel": {
+   "H2": 26.1,
+   "CO": 44.0,
+   "CH4": 8.9,
+   "C2H4": 2.7,
+   "C2H6": 0.9,
+   "CO2": 17.5
+  },
+  "T_fuel": 1169,
+  "T_ox": 300,
+  "oxidizer_Y": {
+   "O2": 0.23,
+   "N2": 0.77
+  },
+  "agent": "CO2",
+  "a_start": 300.0,
+  "radiation": true
+ },
+ {
+  "case_id": "NCA100_hot1169_CO2045_cfd_rad",
+  "search": "strain",
+  "fuel": {
+   "H2": 26.1,
+   "CO": 44.0,
+   "CH4": 8.9,
+   "C2H4": 2.7,
+   "C2H6": 0.9,
+   "CO2": 17.5
+  },
+  "T_fuel": 1169,
+  "T_ox": 300,
+  "oxidizer_Y": {
+   "O2": 0.1036,
+   "N2": 0.3412,
+   "CO2": 0.5552
+  },
+  "agent": "CO2",
+  "a_start": 60.0,
+  "radiation": true
+ }
+]

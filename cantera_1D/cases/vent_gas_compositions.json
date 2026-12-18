@@ -1,0 +1,10 @@
+{
+ "_source": "Same compositions as the CFD cases. LCO, NMC, LFP: Golubkov et al. 2014, RSC Adv 4:3633, Fig. 6 (mol%). NCA100/50/25: Golubkov et al. 2015, RSC Adv 5:57171, Table 2, experiments 10/7/6 (mol%). Cantera normalises the sums.",
+ "_T_vent_K": {"LCO": 1126, "NMC": 951, "LFP": 677, "NCA100": 1169, "NCA50": 1243, "NCA25": 1012},
+ "LCO":    {"H2": 30.0, "CO": 27.6, "CH4": 8.6, "C2H4": 7.7, "C2H6": 1.2, "CO2": 24.9},
+ "NMC":    {"H2": 30.8, "CO": 13.0, "CH4": 6.8, "C2H4": 8.2, "C2H6": 0.0, "CO2": 41.2},
+ "LFP":    {"H2": 30.9, "CO": 4.8,  "CH4": 4.1, "C2H4": 6.8, "C2H6": 0.3, "CO2": 53.0},
+ "NCA100": {"H2": 26.1, "CO": 44.0, "CH4": 8.9, "C2H4": 2.7, "C2H6": 0.9, "CO2": 17.5},
+ "NCA50":  {"H2": 17.5, "CO": 39.9, "CH4": 5.2, "C2H4": 3.2, "C2H6": 0.4, "CO2": 33.8},
+ "NCA25":  {"H2": 15.5, "CO": 5.5,  "CH4": 8.7, "C2H4": 7.5, "C2H6": 0.0, "CO2": 62.7}
+}

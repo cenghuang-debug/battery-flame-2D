@@ -1,0 +1,2 @@
+case_id,fuel,T_fuel,T_ox,agent,a,radiation,transport,soret,X_crit,X_last_burning,X_first_extinct,X_O2_at_crit,Tmax_last_burning,a_pot_ox,n_points,n_solves,width_m,status,runtime_s
+NCA100_hot1169_CO2_a80_rad_mcsoret,"{""H2"": 26.1, ""CO"": 44.0, ""CH4"": 8.9, ""C2H4"": 2.7, ""C2H6"": 0.9, ""CO2"": 17.5}",1169,300,CO2,80,True,multicomponent,True,0.4766,0.4763,0.4769,0.1099,1295.9,43.3,267,30,0.02,ok,507.2

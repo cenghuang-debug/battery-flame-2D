@@ -1,0 +1,26 @@
+# OpenFOAM generated files
+processor*/
+[1-9]*/
+[1-9][0-9]*/
+[1-9][0-9][0-9]*/
+postProcessing/
+dynamicCode/
+polyMesh/
+0/
+log.*
+*.foam
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+
+# Cantera: downloaded mechanism, per-case output, figures (all reproducible)
+cantera_1D/mechanisms/sandiego20161214/
+cantera_1D/results/*/
+cantera_1D/figures/
+analysis/extinction_check/data/
+
+# Local only
+revisions/
+CLAUDE.md
+.claude/

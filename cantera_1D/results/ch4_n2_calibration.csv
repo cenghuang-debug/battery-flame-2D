@@ -1,0 +1,9 @@
+case_id,fuel,T_fuel,T_ox,agent,a,X_crit,X_last_burning,X_first_extinct,X_O2_at_crit,Tmax_last_burning,a_pot_ox,n_points,n_solves,width_m,radiation,transport,status,runtime_s
+CH4_CO2_a60,CH4:1,300,300,CO2,60,0.1866,0.1862,0.1869,0.1708,1602.9,34.82,250,16,0.02,False,mixture-averaged,ok,387.2
+CH4_CO2_a70,CH4:1,300,300,CO2,70,0.1766,0.1762,0.1769,0.1729,1610.6,40.21,245,15,0.02,False,mixture-averaged,ok,314.9
+CH4_CO2_a80,CH4:1,300,300,CO2,80,0.1672,0.1669,0.1675,0.1749,1624.9,45.6,241,15,0.02,False,mixture-averaged,ok,255.8
+CH4_CO2_a90,CH4:1,300,300,CO2,90,0.1591,0.1588,0.1594,0.1766,1631.9,50.96,236,14,0.02,False,mixture-averaged,ok,324.1
+CH4_N2_a60,CH4:1,300,300,N2,60,0.2859,0.2856,0.2863,0.15,1589.4,34.92,238,21,0.02,False,mixture-averaged,ok,395.4
+CH4_N2_a70,CH4:1,300,300,N2,70,0.2728,0.2725,0.2731,0.1527,1597.5,40.31,244,20,0.02,False,mixture-averaged,ok,398.0
+CH4_N2_a80,CH4:1,300,300,N2,80,0.2603,0.26,0.2606,0.1553,1612.2,45.71,241,20,0.02,False,mixture-averaged,ok,466.2
+CH4_N2_a90,CH4:1,300,300,N2,90,0.2491,0.2487,0.2494,0.1577,1621.0,51.07,236,19,0.02,False,mixture-averaged,ok,303.2

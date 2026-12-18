@@ -1,0 +1,66 @@
+[
+ {
+  "case_id": "CH4_N2_a60",
+  "fuel": "CH4:1",
+  "T_fuel": 300,
+  "T_ox": 300,
+  "agent": "N2",
+  "a": 60
+ },
+ {
+  "case_id": "CH4_CO2_a60",
+  "fuel": "CH4:1",
+  "T_fuel": 300,
+  "T_ox": 300,
+  "agent": "CO2",
+  "a": 60
+ },
+ {
+  "case_id": "CH4_N2_a70",
+  "fuel": "CH4:1",
+  "T_fuel": 300,
+  "T_ox": 300,
+  "agent": "N2",
+  "a": 70
+ },
+ {
+  "case_id": "CH4_CO2_a70",
+  "fuel": "CH4:1",
+  "T_fuel": 300,
+  "T_ox": 300,
+  "agent": "CO2",
+  "a": 70
+ },
+ {
+  "case_id": "CH4_N2_a80",
+  "fuel": "CH4:1",
+  "T_fuel": 300,
+  "T_ox": 300,
+  "agent": "N2",
+  "a": 80
+ },
+ {
+  "case_id": "CH4_CO2_a80",
+  "fuel": "CH4:1",
+  "T_fuel": 300,
+  "T_ox": 300,
+  "agent": "CO2",
+  "a": 80
+ },
+ {
+  "case_id": "CH4_N2_a90",
+  "fuel": "CH4:1",
+  "T_fuel": 300,
+  "T_ox": 300,
+  "agent": "N2",
+  "a": 90
+ },
+ {
+  "case_id": "CH4_CO2_a90",
+  "fuel": "CH4:1",
+  "T_fuel": 300,
+  "T_ox": 300,
+  "agent": "CO2",
+  "a": 90
+ }
+]

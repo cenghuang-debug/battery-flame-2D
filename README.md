@@ -1,99 +1,110 @@
-## Disclaimer
+# battery-flame-2D
 
-These OpenFOAM simulation cases are provided "as is" for research and educational purposes only, based on referenced public data.
+Simulation cases, scripts and results for the manuscript:
 
-The author(s) disclaim all warranties, express or implied, regarding accuracy, reliability, or fitness for any purpose. Use at your own risk—the author(s) are not liable for any damages, losses, or consequences arising from their use.
+> **Extinction of Lithium-Ion Battery Vent Gas Flames by CO₂: Counterflow Limits and CFD Extinction-Index Mapping**
+> Chen Huang, Anna Karlsson. Submitted to *Fire* (MDPI).
 
-Users bear full responsibility for compliance with laws, safety standards, and ethical guidelines. Validate results independently and consult experts before real-world application.
+The study combines 1-D counterflow flame calculations (Cantera) of the extinction limits of
+lithium-ion battery vent gases with 2-D axisymmetric CFD (OpenFOAM, `reactingFoam`) of a venting
+18650 cell.
 
-By using these cases, you accept this disclaimer and assume all risks.
-
-# OpenFOAM 2-D Axisymmetric Lithium-Ion Battery Thermal Runaway Suite
-
-This repository contains OpenFOAM case files used to simulate the CFD analysis described in the manuscript:
-
-> **CFD Analysis of Lithium-Ion Battery Jet Fires in CO2-Enriched Environments: Influence of Cathode Chemistry and State of Charge**
-> Chen Huang, Anna Karlsson — *under review, Fire Technology*
-
-Six 2D axisymmetric 18650 cylindrical cell thermal-runaway + venting + combustion cases, varying cathode chemistry and state-of-charge (SOC).
-
-All cases: OpenFOAM-v2406 | `reactingFoam` | 2-D axisymmetric wedge
-
----
-
-### Repository layout
+## Repository layout
 
 ```
 battery-flame-2D/
-├── battery_flames_2D_LCO/
-├── battery_flames_2D_NMC/
-├── battery_flames_2D_LFP/
-├── battery_flames_2D_NCA100/
-├── battery_flames_2D_NCA50/
-├── battery_flames_2D_NCA25/
-├── README.md
-├── CLAUDE.md
-└── CITATION.cff
+├── CO2_sweep/                    # CFD cases of the paper (NCA, 100 % SOC)
+│   ├── battery_flames_2D_NCA100_CO2_000/    # air
+│   └── battery_flames_2D_NCA100_CO2_045/    # 45 % CO₂ by volume
+├── cantera_1D/                   # counterflow extinction calculations
+│   ├── cases/                    # case definitions (JSON) and vent gas compositions
+│   ├── mechanisms/               # how to obtain the San Diego mechanism
+│   ├── results/                  # result tables (CSV)
+│   └── scripts/
+├── analysis/
+│   ├── plot_vent_mass_flow.py
+│   └── extinction_check/         # extinction index from the CFD fields (+ output/, CSV)
+└── chemistry_SOC_sweep/          # earlier CFD cases in air, not used in the paper
 ```
 
----
+## Where the figures and tables come from
 
-### Simulation cases
+| Item | Data | Script |
+|---|---|---|
+| Table 1 (vent gas compositions) | `cantera_1D/cases/vent_gas_compositions.json` | |
+| Table 3 (extinction limits, CFD atmospheres) | `cantera_1D/results/nca100_strain_air021.csv`, `nca100_strain_cfd.csv`, `chi_st_q.csv` | `run_case.py`, `extract_chi_st.py` |
+| Figure 2 (vent mass flow rate) | `CO2_sweep/battery_flames_2D_NCA100_CO2_045/0.org/mfr_NCA100.dat`, based on Kim et al. (2021) | `analysis/plot_vent_mass_flow.py` |
+| Figure 3 (methane) | `cantera_1D/results/ch4_validation.csv`, `ch4_n2_calibration.csv`, `ch4_radiation.csv` | `plot_ch4_validation.py --single` |
+| Table 4, Figure 4 (critical CO₂ fraction) | `cantera_1D/results/vent_gas_rad.csv`, `vent_gas_hot_rad.csv` | `plot_vent_gas.py rad --single` |
+| Figure 5 (extinction index) | `analysis/extinction_check/output/` | `risk_map.py`, `overview.py` |
 
-All cases run in ambient air (0 % CO₂).
+The CFD fields are not included because of their size. Figure 5a,b needs them, so the CFD cases
+have to be run first.
 
-| Folder | Cathode chemistry | SOC | Reference |
-|--------|-------------------|-----|-----------|
-| [`battery_flames_2D_LCO`](battery_flames_2D_LCO) | LCO + NMC | 100 % | Golubkov 2014, 2015 |
-| [`battery_flames_2D_NMC`](battery_flames_2D_NMC) | NMC | 100 % | Golubkov 2014, 2015 |
-| [`battery_flames_2D_LFP`](battery_flames_2D_LFP) | LFP | 100 % | Golubkov 2014, 2015 |
-| [`battery_flames_2D_NCA100`](battery_flames_2D_NCA100) | NCA | 100 % | Golubkov 2015, Kim 2021 |
-| [`battery_flames_2D_NCA50`](battery_flames_2D_NCA50) | NCA | 50 % | Golubkov 2015, Kim 2021 |
-| [`battery_flames_2D_NCA25`](battery_flames_2D_NCA25) | NCA | 25 % | Golubkov 2015, Kim 2021 |
+## Running the Cantera calculations
 
----
-
-### Case directory layout
-
-Each case follows the standard OpenFOAM layout:
+Requires Python with Cantera 3.2.0, NumPy, SciPy and Matplotlib, and the mechanism
+(see `cantera_1D/mechanisms/README.md`). From `cantera_1D/scripts/`:
 
 ```
-<case>/
-├── 0.org/          # initial and boundary conditions
-├── constant/       # thermophysical, combustion, and turbulence properties
-├── system/         # mesh, solver, and post-processing settings
-├── Allrun          # script to mesh and run the case
-└── Allclean        # script to remove generated files
+python ch4_validation.py                                      # methane, 50, 100 and 300 1/s
+python run_case.py --cases ../cases/vent_gas_rad.json --index all
+python merge_results.py vent_gas_rad                          # -> results/vent_gas_rad.csv
+python extract_chi_st.py                                      # needs the saved flames of run_case.py
 ```
 
----
+Running these overwrites the tables in `results/`. On a Slurm cluster, `run_case.py` takes the case
+index from `SLURM_ARRAY_TASK_ID`.
 
-### Repositories
+## Running the CFD cases
 
-| Resource | Location |
-|----------|----------|
-| GitHub (source) | https://github.com/cenghuang-debug/battery-flame-2D |
-| Zenodo (archival DOI) | https://doi.org/10.5281/zenodo.21902792 |
+The results in the paper were computed with OpenFOAM v2506. In a case folder:
 
----
+```
+./Allrun                          # mesh, initial fields, potentialFoam
+decomposePar                      # set numberOfSubdomains in system/decomposeParDict
+mpirun -np <N> reactingFoam -parallel
+reconstructPar -fields '(Z chi T)'
+postProcess -func writeCellCentres -time 0
+```
 
-### Reference experimental and numerical studies
+`system/mixtureFraction` is a coded function object (needs a compiler) that writes the mixture
+fraction `Z` and the scalar dissipation rate `chi` at every write time. The extinction index then
+follows from `analysis/extinction_check/`:
 
-Golubkov et al. (2014) RSC Adv 4:3633–3642 – https://doi.org/10.1039/C3RA45748F  
-Golubkov et al. (2015) RSC Adv 5:57171–57186 – https://doi.org/10.1039/C5RA05897J  
-Kim et al. (2021) J Power Sources 489:229496 – https://doi.org/10.1016/j.jpowsour.2021.229496
+```
+python risk_map.py ../../CO2_sweep/battery_flames_2D_NCA100_CO2_045
+python risk_map.py --selftest     # check without CFD data
+```
 
----
+`overview.py` (Figure 5) reads the cases from `analysis/extinction_check/data/`; copy or link the
+two case folders there.
 
-### Citation
+| Case | CO₂ (vol. %) | $Y_{\mathrm{CO_2}}$ | $Y_{\mathrm{N_2}}$ | $Y_{\mathrm{O_2}}$ |
+|---|---|---|---|---|
+| `battery_flames_2D_NCA100_CO2_000` | 0 | 0 | 0.7671 | 0.2329 |
+| `battery_flames_2D_NCA100_CO2_045` | 45 | 0.5552 | 0.3412 | 0.1036 |
 
-Until a Zenodo DOI is assigned, please cite the dataset as:
+## Earlier cases (`chemistry_SOC_sweep/`)
 
-Chen Huang, Anna Karlsson (2026) "CFD Analysis of Lithium-Ion Battery Jet Fires in CO2-Enriched Environments: Influence of Cathode Chemistry and State of Charge"  
-GitHub repository, https://github.com/cenghuang-debug/battery-flame-2D
+Six cases in air with different cathode chemistry and state of charge (LCO, NMC, LFP, and NCA at
+100, 50 and 25 % SOC), set up with OpenFOAM v2406. They are not part of the paper above.
 
----
+## References
 
-### License
+- Golubkov et al. (2014) RSC Adv 4:3633–3642, https://doi.org/10.1039/C3RA45748F
+- Golubkov et al. (2015) RSC Adv 5:57171–57186, https://doi.org/10.1039/C5RA05897J
+- Kim et al. (2021) J Power Sources 489:229496, https://doi.org/10.1016/j.jpowsour.2021.229496
 
-CC-BY-4.0 (you are free to use and modify the cases if you cite the repository and the reference papers).
+## Citation
+
+See `CITATION.cff`. The version belonging to the paper will be archived in Zenodo upon acceptance of
+the article. An earlier version is archived at https://doi.org/10.5281/zenodo.21902792.
+
+## Licence and disclaimer
+
+CC-BY-4.0: free to use and modify if you cite the repository and the reference papers.
+
+The cases are provided "as is" for research and educational purposes. The authors give no warranty
+regarding accuracy, reliability or fitness for any purpose, and are not liable for any damages or
+losses arising from their use. Validate results independently before any real-world application.

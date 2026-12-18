@@ -1,0 +1,25 @@
+[
+ {
+  "case_id": "NCA100_hot1169_CO2000_air021_rad_g2",
+  "search": "strain",
+  "fuel": {
+   "H2": 26.1,
+   "CO": 44.0,
+   "CH4": 8.9,
+   "C2H4": 2.7,
+   "C2H6": 0.9,
+   "CO2": 17.5
+  },
+  "T_fuel": 1169,
+  "T_ox": 300,
+  "agent": "CO2",
+  "a_start": 300.0,
+  "radiation": true,
+  "X_agent": 0.0,
+  "slope": 0.05,
+  "curve": 0.1,
+  "prune": 0.02,
+  "rtol_a": 0.002,
+  "max_points": 5000
+ }
+]

@@ -1,0 +1,2 @@
+case_id,search,fuel,T_fuel,T_ox,agent,a_start,radiation,X_agent,slope,curve,prune,rtol_a,max_points,a_crit,a_last_burning,a_first_extinct,X_CO2_ox,X_O2_ox,Tmax_last_burning,a_pot_ox,n_points,n_solves,width_m,transport,status,runtime_s
+NCA100_hot1169_CO2000_air021_rad_g2,strain,"{""H2"": 26.1, ""CO"": 44.0, ""CH4"": 8.9, ""C2H4"": 2.7, ""C2H6"": 0.9, ""CO2"": 17.5}",1169,300,CO2,300.0,True,0.0,0.05,0.1,0.02,0.002,5000,6744.35,6738.48,6750.23,0.0,0.21,1684.7,3412.56,474,22,0.02,mixture-averaged,ok,671.0

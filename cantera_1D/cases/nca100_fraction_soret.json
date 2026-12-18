@@ -1,0 +1,20 @@
+[
+ {
+  "case_id": "NCA100_hot1169_CO2_a80_rad_mcsoret",
+  "fuel": {
+   "H2": 26.1,
+   "CO": 44.0,
+   "CH4": 8.9,
+   "C2H4": 2.7,
+   "C2H6": 0.9,
+   "CO2": 17.5
+  },
+  "T_fuel": 1169,
+  "T_ox": 300,
+  "agent": "CO2",
+  "a": 80,
+  "radiation": true,
+  "transport": "multicomponent",
+  "soret": true
+ }
+]
