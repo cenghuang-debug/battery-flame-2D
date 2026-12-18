@@ -21,10 +21,9 @@ battery-flame-2D/
 │   ├── mechanisms/               # how to obtain the San Diego mechanism
 │   ├── results/                  # result tables (CSV)
 │   └── scripts/
-├── analysis/
-│   ├── plot_vent_mass_flow.py
-│   └── extinction_check/         # extinction index from the CFD fields (+ output/, CSV)
-└── chemistry_SOC_sweep/          # earlier CFD cases in air, not used in the paper
+└── analysis/
+    ├── plot_vent_mass_flow.py
+    └── extinction_check/         # extinction index from the CFD fields (+ output/, CSV)
 ```
 
 ## Where the figures and tables come from
@@ -85,10 +84,12 @@ two case folders there.
 | `battery_flames_2D_NCA100_CO2_000` | 0 | 0 | 0.7671 | 0.2329 |
 | `battery_flames_2D_NCA100_CO2_045` | 45 | 0.5552 | 0.3412 | 0.1036 |
 
-## Earlier cases (`chemistry_SOC_sweep/`)
+## Earlier version
 
-Six cases in air with different cathode chemistry and state of charge (LCO, NMC, LFP, and NCA at
-100, 50 and 25 % SOC), set up with OpenFOAM v2406. They are not part of the paper above.
+Version 1.0.1 contains six earlier OpenFOAM cases in air with different cathode chemistry and state
+of charge (LCO, NMC, LFP, and NCA at 100, 50 and 25 % SOC). They are not used in the paper above and
+remain available under the tag
+[`v1.0.1`](https://github.com/cenghuang-debug/battery-flame-2D/tree/v1.0.1).
 
 ## References
 
