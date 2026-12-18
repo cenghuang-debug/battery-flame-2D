@@ -20,4 +20,4 @@ discontinuities at 1000 K for a few minor low-temperature species.
 
 Citation: Chemical-Kinetic Mechanisms for Combustion Applications, San Diego Mechanism web page,
 Mechanical and Aerospace Engineering (Combustion Research), University of California at San Diego,
-http://combustion.ucsd.edu.
+https://web.eng.ucsd.edu/mae/groups/combustion/mechanism.html.

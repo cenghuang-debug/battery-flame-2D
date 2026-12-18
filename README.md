@@ -42,8 +42,9 @@ have to be run first.
 
 ## Running the Cantera calculations
 
-Requires Python with Cantera 3.2.0, NumPy, SciPy and Matplotlib, and the mechanism
-(see `cantera_1D/mechanisms/README.md`). From `cantera_1D/scripts/`:
+Requires Python with Cantera 3.2.0, NumPy, SciPy and Matplotlib, and the
+[San Diego mechanism](https://web.eng.ucsd.edu/mae/groups/combustion/mechanism.html), release 2016-12-14, which
+is not included here (see `cantera_1D/mechanisms/README.md`). From `cantera_1D/scripts/`:
 
 ```
 python ch4_validation.py                                      # methane, 50, 100 and 300 1/s
